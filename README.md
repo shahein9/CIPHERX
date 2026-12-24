@@ -1,27 +1,88 @@
-# PASSWORD VAULT
+# CIPHERX
 
-موقع تعليمي بسيط مبني باستخدام HTML وCSS وJavaScript فقط. لا يحتاج إلى Python أو Node.js لتشغيله على الاستضافة.
+A simple educational password vault web application built using **HTML, CSS, and JavaScript**. The project demonstrates browser-based encryption, password hashing, and secure local data handling.
 
-## الملفات
-- index.html — الصفحة الرئيسية.
-- encryption.html — مختبر التشفير.
-- hashing.html — مختبر التجزئة.
-- vault.html — الخزنة.
-- files.html — تشفير الملفات.
-- account.html — الحساب.
-- guide.html — دليل الأمان.
-- static/style.css — التصميم والألوان والاستجابة للشاشات الصغيرة.
-- static/crypto.js — دوال AES-256-GCM وPBKDF2 وSHA-256.
-- static/app.js — الوظائف المشتركة والتنقل والتخزين المحلي.
-- static/encryption.js وhashing.js وvault.js وfiles.js وaccount.js — منطق كل صفحة على حدة.
+## Features
 
-## طريقة الاستخدام
-فك ضغط الملف وافتح مجلد PASSWORD_VAULT في VS Code. باستخدام إضافة Live Server، اضغط بزر الفأرة الأيمن على index.html واختر Open with Live Server. لا تحتاج إلى تثبيت Python أو Node.js. يمكنك أيضاً الاستضافة على أي خادم ملفات ثابتة يدعم HTTPS. أنشئ ملفاً شخصياً محلياً بعبارة مرور تجريبية، ثم أضف كلمات مرور وهمية. يتم التشفير في المتصفح. يمكن تنزيل الملف الثنائي المشفر أو استيراده تحت اسم ملف شخصي جديد. لا تُحفظ عبارة المرور ولا المفتاح، ولا توجد خدمة تسجيل دخول حقيقية على الخادم. لا تستخدم بيانات حقيقية.
+- **AES-256-GCM Encryption:** Encrypts sensitive data directly in the browser.
+- **PBKDF2 Key Derivation:** Derives encryption keys from user passphrases.
+- **SHA-256 Hashing:** Demonstrates cryptographic hashing.
+- **Password Vault:** Stores encrypted password entries locally.
+- **File Encryption:** Encrypts files and allows downloading encrypted binary files.
+- **Local Profiles:** Supports creating and importing local vault profiles.
+- **Responsive Design:** Dark cybersecurity-themed interface.
 
-عند الانتقال بين ملفات HTML يُحفظ اسم الملف الشخصي في Session Storage فقط، وتُغلق الخزنة. أدخل عبارة المرور مرة أخرى لفتحها. لا يتم حفظ المفتاح أو عبارة المرور بين الصفحات.
+## Project Structure
 
-يمكن إضافة Backend لاحقاً، مع فصل حساب الموقع عن مفتاح تشفير الخزنة. هذه نسخة تعليمية غير مدققة أمنياً.
+```text
+CIPHERX/
+│
+├── index.html
+├── encryption.html
+├── hashing.html
+├── vault.html
+├── files.html
+├── account.html
+├── guide.html
+│
+└── static/
+    ├── style.css
+    ├── crypto.js
+    ├── app.js
+    ├── encryption.js
+    ├── hashing.js
+    ├── vault.js
+    ├── files.js
+    └── account.js
+```
 
-## مراجع
-- MDN Web Crypto API: https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API
-- OWASP Password Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+## Getting Started
+
+No Python, Node.js, or backend installation is required.
+
+1. Download or clone the repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the **Live Server** extension.
+4. Right-click `index.html`.
+5. Select **Open with Live Server**.
+
+The application runs directly in your browser.
+
+## Security Implementation
+
+- Encryption is performed locally using the Web Crypto API.
+- AES-256-GCM provides authenticated encryption.
+- PBKDF2 is used for password-based key derivation.
+- SHA-256 is used for hashing demonstrations.
+- Encryption keys and passphrases are not stored between pages.
+- Session Storage is used only to preserve the local profile name during navigation.
+- Encrypted vault data can be exported as a binary file and imported later.
+
+## Important Security Notice
+
+**This is an educational project and has not undergone a professional security audit.**
+
+- Do not store real passwords or sensitive personal information.
+- There is no real server-side authentication system.
+- Local browser storage is not a substitute for a professionally audited password manager.
+- Use HTTPS when hosting the application.
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Web Crypto API
+- AES-256-GCM
+- PBKDF2
+- SHA-256
+- Session Storage
+
+## References
+
+- [MDN – Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
+- [OWASP – Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+
+---
+
+**CIPHERX** — An educational project exploring browser-based cryptography and password security.
