@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · CIPHERX</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body data-page="overview">
+  
+  <aside class="sidebar" id="sidebar">
+    <a href="./index.html" class="brand"><span class="brand-icon">✳</span><span> <b>CIPHERX</b><small>Personal security lab</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html" class="nav-link active" aria-current="page"><span>◈</span> Overview</a>
+      <a href="./encryption.html" class="nav-link"><span class="purple">⌁</span> Encryption Lab</a>
+      <a href="./hashing.html" class="nav-link"><span class="green">#</span> Hashing Lab</a>
+      <a href="./vault.html" class="nav-link"><span class="violet">▣</span> My Vault</a>
+      <a href="./files.html" class="nav-link"><span class="orange">⇅</span> File Encryption</a>
+      <a href="./account.html" class="nav-link"><span class="blue">◎</span> Account</a>
+      <a href="./guide.html" class="nav-link"><span class="cyan">?</span> Security Guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="identity"><div class="avatar" id="avatar">G</div><div><b id="side-user">Guest</b><small id="side-status">Not signed in</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><button id="menu" class="menu" aria-label="Toggle navigation">☰</button> Workspace <span> / </span> <b id="crumb">Overview</b></div><a href="./account.html" class="account-link"><i class="dot"></i><span id="header-user">Guest account</span></a></header>
+    <div class="content">
+      <!-- Overview -->
+      <section id="overview" class="page">
+        <div class="hero">
+          <div class="hero-copy"><span class="kicker"><i class="dot"></i> Personal security workspace</span>
+            <h1>Take control of<br>your <em>digital security.</em></h1>
+            <p>Learn how encryption works, experiment with hashes and protect sample credentials in your own encrypted vault.</p>
+            <div class="actions"><a class="btn primary" href="./encryption.html">Explore the lab</a><a class="btn secondary" href="./guide.html">Learn the basics</a></div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of a digital vault">
+            <div class="planet-grid"></div><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div><div class="lock-disc"><div class="lock"><div class="lock-top"></div><div class="lock-body"><div class="keyhole"></div></div></div></div>
+            <span class="art-pill art-a"><i></i> AES-256-GCM</span><span class="art-pill art-b"><i></i> Local encryption</span><div class="art-label">PLAINTEXT → KEY → CIPHERTEXT</div>
+          </div>
+        </div>
+        <div class="section-title"><h2>Explore your toolkit</h2><a href="./guide.html">Security guide</a></div>
+        <div class="toolkit">
+          <a class="tool purple-tool" href="./encryption.html"><div class="tool-top"><span class="tool-icon">⌁</span><span>↗</span></div><h3>Encryption Lab</h3><p>Encrypt and decrypt messages with AES-256-GCM.</p><span class="tool-tag">AES · PBKDF2</span></a>
+          <a class="tool green-tool" href="./hashing.html"><div class="tool-top"><span class="tool-icon">#</span><span>↗</span></div><h3>Hashing Lab</h3><p>See how text becomes a unique digital fingerprint.</p><span class="tool-tag">SHA-256 · SALT</span></a>
+          <a class="tool violet-tool" href="./vault.html"><div class="tool-top"><span class="tool-icon">▣</span><span>↗</span></div><h3>My Vault</h3><p>Save, manage and encrypt credentials in a binary file.</p><span class="tool-tag">ENCRYPTED STORAGE</span></a>
+          <a class="tool orange-tool" href="./files.html"><div class="tool-top"><span class="tool-icon">⇅</span><span>↗</span></div><h3>File Encryption</h3><p>Encrypt any small file and restore it later.</p><span class="tool-tag">BINARY FILES</span></a>
+        </div>
+        <div class="overview-bottom">
+          <article class="panel"><h2>From plain text to protected data</h2><p class="muted">Follow the steps used by the vault.</p>
+            <div class="flow-list"><div><span>⌁</span><div><b>Derive the key</b><p>Master passphrase + random salt → PBKDF2.</p></div></div><div><span>◇</span><div><b>Encrypt in your browser</b><p>AES-GCM uses a new nonce and validates integrity.</p></div></div><div><span>▣</span><div><b>Store encrypted bytes</b><p>Save encrypted data locally and export a .pvault file.</p></div></div></div>
+          </article>
+          <article class="panel vault-preview"><span class="kicker">Your private workspace</span><h2>Keep secrets<br>under lock.</h2><p>Your master passphrase unlocks the encrypted vault.</p><a href="./vault.html" class="btn primary">Open my vault</a></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./static/crypto.js"></script>
+  <script src="./static/app.js"></script>
+</body>
+</html>

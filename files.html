@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Encryption · CIPHERX</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body data-page="files">
+  <!-- القائمة الجانبية: كل زر يفتح قسماً مستقلاً دون إعادة تحميل الموقع -->
+  <aside class="sidebar" id="sidebar">
+    <a href="./index.html" class="brand"><span class="brand-icon">✳</span><span> <b>CIPHERX</b><small>Personal security lab</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html" class="nav-link"><span>◈</span> Overview</a>
+      <a href="./encryption.html" class="nav-link"><span class="purple">⌁</span> Encryption Lab</a>
+      <a href="./hashing.html" class="nav-link"><span class="green">#</span> Hashing Lab</a>
+      <a href="./vault.html" class="nav-link"><span class="violet">▣</span> My Vault</a>
+      <a href="./files.html" class="nav-link active" aria-current="page"><span class="orange">⇅</span> File Encryption</a>
+      <a href="./account.html" class="nav-link"><span class="blue">◎</span> Account</a>
+      <a href="./guide.html" class="nav-link"><span class="cyan">?</span> Security Guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="identity"><div class="avatar" id="avatar">G</div><div><b id="side-user">Guest</b><small id="side-status">Not signed in</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><button id="menu" class="menu" aria-label="Toggle navigation">☰</button> Workspace <span> / </span> <b id="crumb">File Encryption</b></div><a href="./account.html" class="account-link"><i class="dot"></i><span id="header-user">Guest account</span></a></header>
+    <div class="content">
+      <!-- File Encryption -->
+      <section id="files" class="page orange-page">
+        <div class="page-heading"><span class="kicker">Binary data</span><h1>File <em>Encryption</em></h1><p>Encrypt a file into a portable encrypted package and restore it on demand. Limit: 10 MB.</p></div>
+        <div class="columns"><article class="panel"><h2>Encrypt a file</h2><label for="file-encrypt">Choose a file</label><input id="file-encrypt" type="file"><label for="file-enc-pass">Passphrase</label><input id="file-enc-pass" type="password" autocomplete="off"><button id="file-enc-go" class="btn primary full">Encrypt & download</button><p id="file-enc-status" class="status" role="status"></p></article><article class="panel"><h2>Decrypt a file</h2><label for="file-decrypt">Choose .pvault file</label><input id="file-decrypt" type="file" accept=".pvault"><label for="file-dec-pass">Original passphrase</label><input id="file-dec-pass" type="password" autocomplete="off"><button id="file-dec-go" class="btn primary full">Decrypt & download</button><p id="file-dec-status" class="status" role="status"></p></article></div>
+        <article class="panel file-format"><h2>Inside the encrypted file</h2><div class="file-segments"><div>Magic<br><b>6 bytes</b></div><div>Salt<br><b>16 bytes</b></div><div>Nonce<br><b>12 bytes</b></div><div>Ciphertext + tag<br><b>Variable + 16 bytes</b></div></div><p class="muted">The binary header identifies the format. Salt and nonce are public. The encrypted payload includes an authentication tag. The original file's name is visible in the download filename.</p></article>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./static/crypto.js"></script>
+  <script src="./static/app.js"></script>
+  <script src="./static/files.js"></script>
+</body>
+</html>

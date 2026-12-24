@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hashing Lab · CIPHERX</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body data-page="hashing">
+  <!-- القائمة الجانبية: كل زر يفتح قسماً مستقلاً دون إعادة تحميل الموقع -->
+  <aside class="sidebar" id="sidebar">
+    <a href="./index.html" class="brand"><span class="brand-icon">✳</span><span> <b>CIPHERX</b><small>Personal security lab</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html" class="nav-link"><span>◈</span> Overview</a>
+      <a href="./encryption.html" class="nav-link"><span class="purple">⌁</span> Encryption Lab</a>
+      <a href="./hashing.html" class="nav-link active" aria-current="page"><span class="green">#</span> Hashing Lab</a>
+      <a href="./vault.html" class="nav-link"><span class="violet">▣</span> My Vault</a>
+      <a href="./files.html" class="nav-link"><span class="orange">⇅</span> File Encryption</a>
+      <a href="./account.html" class="nav-link"><span class="blue">◎</span> Account</a>
+      <a href="./guide.html" class="nav-link"><span class="cyan">?</span> Security Guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="identity"><div class="avatar" id="avatar">G</div><div><b id="side-user">Guest</b><small id="side-status">Not signed in</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><button id="menu" class="menu" aria-label="Toggle navigation">☰</button> Workspace <span> / </span> <b id="crumb">Hashing Lab</b></div><a href="./account.html" class="account-link"><i class="dot"></i><span id="header-user">Guest account</span></a></header>
+    <div class="content">
+      <!-- Hashing Lab -->
+      <section id="hashing" class="page green-page">
+        <div class="page-heading"><span class="kicker">Data integrity</span><h1>Hashing <em>Lab</em></h1><p>Make a SHA-256 fingerprint and compare two inputs, with or without salt.</p></div>
+        <div class="columns">
+          <article class="panel"><h2>Generate a hash</h2><label for="hash-in">Input A</label><textarea id="hash-in" rows="4" placeholder="e.g. Hello world"></textarea><label for="hash-compare">Input B (optional)</label><textarea id="hash-compare" rows="3" placeholder="Compare a second message"></textarea><label class="check"><input id="hash-salt" type="checkbox" checked> Add a random salt</label><p class="hint">Both inputs use the same salt in one comparison. A new salt is generated on each run.</p><button id="hash-go" class="btn primary full">Generate SHA-256</button></article>
+          <article class="panel"><div class="panel-header"><h2>Digital fingerprints</h2><span class="tag">64 HEX CHARACTERS</span></div><label>Hash A</label><div id="hash-a" class="digest">Waiting for input…</div><label>Hash B</label><div id="hash-b" class="digest">Optional</div><div id="hash-match" class="technical"></div><div id="hash-detail" class="technical"></div><button data-copy="hash-a" class="btn secondary">Copy hash A</button><div class="notice">SHA-256 is useful for fingerprints, but too fast for storing login passwords alone. Production authentication needs a dedicated password hashing algorithm.</div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./static/crypto.js"></script>
+  <script src="./static/app.js"></script>
+  <script src="./static/hashing.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Guide · CIPHERX</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body data-page="guide">
+  <!-- القائمة الجانبية: كل زر يفتح قسماً مستقلاً دون إعادة تحميل الموقع -->
+  <aside class="sidebar" id="sidebar">
+    <a href="./index.html" class="brand"><span class="brand-icon">✳</span><span> <b>CIPHERX</b><small>Personal security lab</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html" class="nav-link"><span>◈</span> Overview</a>
+      <a href="./encryption.html" class="nav-link"><span class="purple">⌁</span> Encryption Lab</a>
+      <a href="./hashing.html" class="nav-link"><span class="green">#</span> Hashing Lab</a>
+      <a href="./vault.html" class="nav-link"><span class="violet">▣</span> My Vault</a>
+      <a href="./files.html" class="nav-link"><span class="orange">⇅</span> File Encryption</a>
+      <a href="./account.html" class="nav-link"><span class="blue">◎</span> Account</a>
+      <a href="./guide.html" class="nav-link active" aria-current="page"><span class="cyan">?</span> Security Guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="identity"><div class="avatar" id="avatar">G</div><div><b id="side-user">Guest</b><small id="side-status">Not signed in</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><button id="menu" class="menu" aria-label="Toggle navigation">☰</button> Workspace <span> / </span> <b id="crumb">Security Guide</b></div><a href="./account.html" class="account-link"><i class="dot"></i><span id="header-user">Guest account</span></a></header>
+    <div class="content">
+      <!-- Security Guide -->
+      <section id="guide" class="page cyan-page">
+        <div class="page-heading"><span class="kicker">Learning center</span><h1>Security <em>Guide</em></h1><p>The key security concepts behind this website, explained in simple terms.</p></div>
+        <div class="guide-grid" lang="en" dir="ltr">
+          <article class="panel"><span class="guide-symbol purple">⌁</span><h2>AES-256-GCM</h2><p>Encryption turns readable text into ciphertext using a 256-bit secret key. GCM also checks the integrity of the data during decryption and detects unauthorized changes.</p></article>
+          <article class="panel"><span class="guide-symbol green">#</span><h2>Hashing</h2><p>A hash is a one-way digital fingerprint, not reversible encryption. The Hashing Lab uses SHA-256. Real account passwords should be protected with a dedicated password hashing algorithm such as Argon2id.</p></article>
+          <article class="panel"><span class="guide-symbol cyan">✳</span><h2>Salt</h2><p>A salt is a non-secret random value used in key derivation. Different salts make identical passphrases produce different derived keys with overwhelming probability.</p></article>
+          <article class="panel"><span class="guide-symbol orange">◉</span><h2>Nonce / IV</h2><p>This website generates a fresh 12-byte random nonce for each AES-GCM encryption. A nonce must never be reused with the same encryption key.</p></article>
+          <article class="panel"><span class="guide-symbol violet">▣</span><h2>PBKDF2</h2><p>PBKDF2 derives an encryption key from a passphrase using HMAC-SHA-256 and 600,000 iterations. This makes password guessing more computationally expensive.</p></article>
+          <article class="panel"><span class="guide-symbol blue">↥</span><h2>Binary File I/O</h2><p>The browser saves the encrypted package locally. It can be downloaded as a binary .pvault file and imported later.</p></article>
+          <article class="panel"><span class="guide-symbol purple">⌘</span><h2>Memory Safety</h2><p>JavaScript and Python cannot guarantee the erasure of every copy of sensitive data. In C, functions such as OPENSSL_cleanse can wipe specific buffers, but this website cannot guarantee complete memory erasure.</p></article>
+          <article class="panel"><span class="guide-symbol green">✓</span><h2>Authentication</h2><p>Signing in on this website unlocks a local encrypted vault. Accounts are not stored on a server; server-side authentication can be added later.</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./static/crypto.js"></script>
+  <script src="./static/app.js"></script>
+</body>
+</html>

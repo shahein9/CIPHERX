@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Vault · CIPHERX</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body data-page="vault">
+  <!-- القائمة الجانبية: كل زر يفتح قسماً مستقلاً دون إعادة تحميل الموقع -->
+  <aside class="sidebar" id="sidebar">
+    <a href="./index.html" class="brand"><span class="brand-icon">✳</span><span> <b>CIPHERX</b><small>Personal security lab</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html" class="nav-link"><span>◈</span> Overview</a>
+      <a href="./encryption.html" class="nav-link"><span class="purple">⌁</span> Encryption Lab</a>
+      <a href="./hashing.html" class="nav-link"><span class="green">#</span> Hashing Lab</a>
+      <a href="./vault.html" class="nav-link active" aria-current="page"><span class="violet">▣</span> My Vault</a>
+      <a href="./files.html" class="nav-link"><span class="orange">⇅</span> File Encryption</a>
+      <a href="./account.html" class="nav-link"><span class="blue">◎</span> Account</a>
+      <a href="./guide.html" class="nav-link"><span class="cyan">?</span> Security Guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="identity"><div class="avatar" id="avatar">G</div><div><b id="side-user">Guest</b><small id="side-status">Not signed in</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><button id="menu" class="menu" aria-label="Toggle navigation">☰</button> Workspace <span> / </span> <b id="crumb">My Vault</b></div><a href="./account.html" class="account-link"><i class="dot"></i><span id="header-user">Guest account</span></a></header>
+    <div class="content">
+      <!-- My Vault -->
+      <section id="vault" class="page violet-page">
+        <div class="page-heading"><span class="kicker">Encrypted storage</span><h1>My <em>Vault</em></h1><p>Manage your encrypted credentials. The vault locks when you leave this page.</p></div>
+        <article id="vault-guest" class="panel centered"><div class="large-symbol">▣</div><h2>Sign in to access your vault</h2><p>Create a local profile to encrypt and save sample credentials in this browser.</p><a href="./account.html" class="btn primary">Sign in or register</a></article>
+        <article id="vault-unlock" class="panel centered unlock-card" hidden><div class="large-symbol">▣</div><h2 id="unlock-title">Unlock your vault</h2><p id="unlock-description">Enter your master passphrase.</p><form id="unlock-form"><label for="master-pass">Vault master passphrase</label><input id="master-pass" type="password" required minlength="12" maxlength="256" autocomplete="off"><div id="master-confirm-wrap" hidden><label for="master-confirm">Confirm master passphrase</label><input type="password" id="master-confirm" autocomplete="off"></div><button id="unlock-submit" class="btn primary full">Unlock vault</button></form><p id="unlock-status" class="status" role="status"></p></article>
+        <div id="vault-open" hidden>
+          <div class="vault-toolbar"><div><span class="badge">Vault unlocked</span><h2>Saved credentials <span id="vault-count" class="count">0</span></h2></div><div class="actions"><button class="btn secondary" id="export-vault">Download encrypted file</button><button class="btn secondary" id="lock-vault">Lock</button><button class="btn primary" id="add-entry">+ Add password</button></div></div>
+          <article class="panel" id="entry-editor" hidden><div class="panel-header"><h2 id="entry-title">Add credential</h2><button id="cancel-entry" class="btn secondary">Cancel</button></div><form id="entry-form"><div class="form-grid"><div><label for="site">Website / service</label><input id="site" required maxlength="100"></div><div><label for="entry-user">Username / email</label><input id="entry-user" maxlength="150"></div><div><label for="entry-pass">Password</label><div class="input-row"><input id="entry-pass" type="password" required maxlength="256"><button type="button" id="toggle-entry" class="btn secondary">Show</button></div></div><div><label for="notes">Notes</label><input id="notes" maxlength="500"></div></div><div class="actions"><button type="button" class="btn secondary" id="generate">Generate password</button><button type="submit" class="btn primary">Encrypt & save</button></div></form></article>
+          <article class="panel credentials"><div class="panel-header"><h2>Credentials</h2><input id="search" type="search" placeholder="Search credentials…" aria-label="Search credentials"></div><div id="entry-list"></div></article>
+          <div class="notice">Locking clears JavaScript references and form fields; it cannot guarantee physical RAM erasure. Copying a password also leaves it in your system clipboard.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./static/crypto.js"></script>
+  <script src="./static/app.js"></script>
+  <script src="./static/vault.js"></script>
+</body>
+</html>

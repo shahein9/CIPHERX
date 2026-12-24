@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encryption Lab · CIPHERX</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body data-page="encryption">
+  <!-- القائمة الجانبية: كل زر يفتح قسماً مستقلاً دون إعادة تحميل الموقع -->
+  <aside class="sidebar" id="sidebar">
+    <a href="./index.html" class="brand"><span class="brand-icon">✳</span><span> <b>CIPHERX</b><small>Personal security lab</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html" class="nav-link"><span>◈</span> Overview</a>
+      <a href="./encryption.html" class="nav-link active" aria-current="page"><span class="purple">⌁</span> Encryption Lab</a>
+      <a href="./hashing.html" class="nav-link"><span class="green">#</span> Hashing Lab</a>
+      <a href="./vault.html" class="nav-link"><span class="violet">▣</span> My Vault</a>
+      <a href="./files.html" class="nav-link"><span class="orange">⇅</span> File Encryption</a>
+      <a href="./account.html" class="nav-link"><span class="blue">◎</span> Account</a>
+      <a href="./guide.html" class="nav-link"><span class="cyan">?</span> Security Guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="identity"><div class="avatar" id="avatar">G</div><div><b id="side-user">Guest</b><small id="side-status">Not signed in</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><button id="menu" class="menu" aria-label="Toggle navigation">☰</button> Workspace <span> / </span> <b id="crumb">Encryption Lab</b></div><a href="./account.html" class="account-link"><i class="dot"></i><span id="header-user">Guest account</span></a></header>
+    <div class="content">
+      <!-- Encryption Lab -->
+      <section id="encryption" class="page purple-page">
+        <div class="page-heading"><span class="kicker">Cryptography</span><h1>Encryption <em>Lab</em></h1><p>Convert a readable message into protected ciphertext, then recover it with the same passphrase.</p></div>
+        <div class="process"><span>Plaintext</span><b>→</b><span>PBKDF2 + Salt</span><b>→</b><span>AES-256-GCM</span><b>→</b><span>Ciphertext</span></div>
+        <div class="columns">
+          <article class="panel"><div class="panel-header"><h2>Encrypt text</h2><span class="tag">AES-256-GCM</span></div>
+            <label for="enc-text">Plaintext</label><textarea id="enc-text" rows="5" placeholder="Type a sample message…"></textarea>
+            <label for="enc-pass">Encryption passphrase</label><input id="enc-pass" type="password" placeholder="At least 12 characters" autocomplete="off">
+            <label class="check"><input type="checkbox" id="enc-salt" checked> Use random salt</label><p class="hint">Disable only to study the difference. A new random nonce is always used.</p>
+            <button id="encrypt" class="btn primary full">Encrypt message</button>
+            <label for="enc-out">Encrypted package (Base64)</label><textarea id="enc-out" class="mono output" rows="5" readonly></textarea>
+            <div class="actions small"><button data-copy="enc-out" class="btn secondary">Copy</button><button id="send-decrypt" class="btn secondary">Use in decrypt</button></div>
+            <div id="enc-detail" class="technical"></div>
+          </article>
+          <article class="panel"><div class="panel-header"><h2>Decrypt text</h2><span class="tag cyan">Verify integrity</span></div>
+            <label for="dec-in">Encrypted package</label><textarea id="dec-in" class="mono" rows="5" placeholder="Paste encrypted Base64…"></textarea>
+            <label for="dec-pass">Same passphrase</label><input id="dec-pass" type="password" autocomplete="off">
+            <button id="decrypt" class="btn primary full">Decrypt message</button>
+            <label for="dec-out">Recovered plaintext</label><textarea id="dec-out" class="output" rows="6" readonly></textarea>
+            <div class="notice">A wrong passphrase or modified ciphertext causes AES-GCM authentication to fail.</div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./static/crypto.js"></script>
+  <script src="./static/app.js"></script>
+  <script src="./static/encryption.js"></script>
+</body>
+</html>

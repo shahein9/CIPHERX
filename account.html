@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account · CIPHERX</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body data-page="account">
+  <!-- القائمة الجانبية: كل زر يفتح قسماً مستقلاً دون إعادة تحميل الموقع -->
+  <aside class="sidebar" id="sidebar">
+    <a href="./index.html" class="brand"><span class="brand-icon">✳</span><span> <b>CIPHERX</b><small>Personal security lab</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html" class="nav-link"><span>◈</span> Overview</a>
+      <a href="./encryption.html" class="nav-link"><span class="purple">⌁</span> Encryption Lab</a>
+      <a href="./hashing.html" class="nav-link"><span class="green">#</span> Hashing Lab</a>
+      <a href="./vault.html" class="nav-link"><span class="violet">▣</span> My Vault</a>
+      <a href="./files.html" class="nav-link"><span class="orange">⇅</span> File Encryption</a>
+      <a href="./account.html" class="nav-link active" aria-current="page"><span class="blue">◎</span> Account</a>
+      <a href="./guide.html" class="nav-link"><span class="cyan">?</span> Security Guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="identity"><div class="avatar" id="avatar">G</div><div><b id="side-user">Guest</b><small id="side-status">Not signed in</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><button id="menu" class="menu" aria-label="Toggle navigation">☰</button> Workspace <span> / </span> <b id="crumb">Account</b></div><a href="./account.html" class="account-link"><i class="dot"></i><span id="header-user">Guest account</span></a></header>
+    <div class="content">
+      <!-- Account -->
+      <section id="account" class="page blue-page">
+        <div class="page-heading"><span class="kicker">Authentication</span><h1>Account <em>access</em></h1><p>Create a local profile or sign in to unlock your encrypted vault. This is a browser-only demo, not server authentication.</p></div>
+        <div class="columns auth-layout">
+          <article class="panel" id="auth-panel">
+            <div class="tabs"><button id="login-tab" class="selected">Sign in</button><button id="register-tab">Create profile</button></div>
+            <form id="auth-form"><h2 id="auth-title">Welcome back</h2><label for="username">Username</label><input id="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_.\-]+" placeholder="your_username"><label for="account-pass">Master passphrase</label><input id="account-pass" type="password" required minlength="12" maxlength="256" autocomplete="current-password"><div id="confirm-wrap" hidden><label for="account-confirm">Confirm passphrase</label><input id="account-confirm" type="password" autocomplete="new-password"></div><button class="btn primary full" type="submit" id="auth-submit">Sign in</button><p class="status" id="auth-status" role="status"></p></form>
+          </article>
+          <article class="panel" id="signed-panel" hidden><span class="badge">Signed in</span><h2 id="signed-name"></h2><p>Your encrypted vault is stored in this browser. Enter your master passphrase again on My Vault to unlock it.</p><a href="./vault.html" class="btn primary full">Go to vault</a><button id="logout" class="btn secondary full">Sign out</button></article>
+          <article class="panel auth-info"><div class="large-symbol">◎</div><h2>Your key. Your privacy.</h2><p>Your master passphrase is used to derive an AES key. Only the encrypted vault is stored in this browser.</p><p class="hint">There is no server-side account or password recovery. Use sample credentials and download an encrypted backup.</p><details class="import-backup"><summary>Import encrypted vault backup</summary><form id="import-form"><label for="import-name">New profile name</label><input id="import-name" required minlength="3" maxlength="32"><label for="import-file">Encrypted .pvault backup</label><input type="file" id="import-file" accept=".pvault" required><label for="import-pass">Original master passphrase</label><input id="import-pass" type="password" required autocomplete="off"><button id="import-submit" class="btn primary full" type="submit">Import backup</button><p class="status" id="import-status"></p></form></details></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./static/crypto.js"></script>
+  <script src="./static/app.js"></script>
+  <script src="./static/account.js"></script>
+</body>
+</html>
